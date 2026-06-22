@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organization Admin | Feature Flags</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Organization Admin</h1>
+          <p class="muted">Sign up under an organization, then manage its flags.</p>
+        </div>
+        <nav>
+          <a href="/super-admin/">Super admin</a>
+          <a href="/user/">User app</a>
+        </nav>
+      </header>
+
+      <section class="panel" id="authPanel">
+        <h2>Signup</h2>
+        <form id="signupForm">
+          <label>Organization <select name="organizationId" id="signupOrg" required></select></label>
+          <label>Name <input name="name" required /></label>
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Password <input name="password" type="password" minlength="6" required /></label>
+          <button type="submit">Create admin account</button>
+          <div id="signupStatus" class="status"></div>
+        </form>
+      </section>
+
+      <section class="panel" id="loginPanel">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Password <input name="password" type="password" required /></label>
+          <button type="submit">Log in</button>
+          <div id="loginStatus" class="status"></div>
+        </form>
+      </section>
+
+      <section class="panel" id="flagsPanel" hidden>
+        <div class="row">
+          <h2>Feature Flags</h2>
+          <button class="secondary" id="logoutButton" type="button">Log out</button>
+        </div>
+        <form id="flagForm">
+          <label>Feature key <input name="featureKey" placeholder="new_dashboard" required /></label>
+          <label class="row"><input name="enabled" type="checkbox" /> Enabled</label>
+          <button type="submit">Create flag</button>
+          <div id="flagStatus" class="status"></div>
+        </form>
+        <table>
+          <thead>
+            <tr><th>Feature key</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="flagRows"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="/shared.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Admin | Feature Flags</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Super Admin</h1>
+          <p class="muted">Create and view tenant organizations.</p>
+        </div>
+        <nav>
+          <a href="/admin/">Admin app</a>
+          <a href="/user/">User app</a>
+        </nav>
+      </header>
+
+      <section class="panel" id="loginPanel">
+        <h2>Login</h2>
+        <p class="muted">Default credentials: super@flags.local / super123</p>
+        <form id="loginForm">
+          <label>Email <input name="email" type="email" value="super@flags.local" required /></label>
+          <label>Password <input name="password" type="password" value="super123" required /></label>
+          <button type="submit">Log in</button>
+          <div id="loginStatus" class="status"></div>
+        </form>
+      </section>
+
+      <section class="panel" id="orgPanel" hidden>
+        <div class="row">
+          <h2>Organizations</h2>
+          <button class="secondary" id="logoutButton" type="button">Log out</button>
+        </div>
+        <form id="orgForm">
+          <label>Organization name <input name="name" placeholder="Acme Inc" required /></label>
+          <button type="submit">Create organization</button>
+          <div id="orgStatus" class="status"></div>
+        </form>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>ID</th><th>Created</th></tr>
+          </thead>
+          <tbody id="orgRows"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="/shared.js"></script>
+    <script src="./super-admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>End User | Feature Flags</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>End User</h1>
+          <p class="muted">Check whether a feature is enabled for your organization.</p>
+        </div>
+        <nav>
+          <a href="/super-admin/">Super admin</a>
+          <a href="/admin/">Admin app</a>
+        </nav>
+      </header>
+
+      <section class="panel">
+        <h2>Feature Check</h2>
+        <form id="checkForm">
+          <label>Organization <select name="organizationId" id="organization" required></select></label>
+          <label>Feature key <input name="featureKey" placeholder="new_dashboard" required /></label>
+          <button type="submit">Check feature</button>
+          <div id="result" class="status"></div>
+        </form>
+      </section>
+    </main>
+    <script src="/shared.js"></script>
+    <script src="./user.js"></script>
+  </body>
+</html>

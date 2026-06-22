@@ -1,0 +1,15 @@
+{
+  "name": "multi-tenant-feature-flag-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small SaaS-like feature flag management system with three frontends and a Node.js backend.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
